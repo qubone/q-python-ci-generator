@@ -1,0 +1,42 @@
+name: CI
+
+description: Minimal CI for q-python-ci-generator using uv
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.12
+
+      - name: Install uv
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+
+      - name: Sync dev dependencies
+        run: uv sync --extra "dev"
+
+      - name: Run Lint
+        run: uv run ruff src tests
+
+      - name: Run Type Check
+        run: uv run mypy src tests
+
+      - name: Run Tests
+        run: uv run pytest tests

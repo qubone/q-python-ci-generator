@@ -1,0 +1,25 @@
+name: CI
+
+description: Continuous Integration Workflow for {{ project_name }} module
+
+permissions:
+  contents: write
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ci:
+    uses: qubone/q-python-ci-actions/.github/workflows/python-ci.yml@main
+    secrets:
+      github-token: ${{ '{{ secrets.GITHUB_TOKEN }}' }}
+    with:
+      python-version: {{ python_version }}
+{% if is_module %}
+      import-module: {{ project_name | replace('-', '_') }}
+{% endif %}
+      coverage-threshold: {{ coverage_threshold }}
