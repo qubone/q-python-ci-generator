@@ -39,7 +39,7 @@ def get_default_project_name() -> str | Any:
 
 def get_python_version() -> str | None:
     """Return the current Python version as a string."""
-    python_version_path = Path(".python_version")
+    python_version_path = Path(".python-version")
 
     if python_version_path.exists():
         with open(python_version_path, "r") as f:

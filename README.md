@@ -8,6 +8,13 @@ pip install git+[https://github.com/your-org/q-ci-generator.git](https://github.
 ```
 
 ## Usage
-'''bash
-uv run q-ci-generator init
+```bash
+uv run q-ci-generator
+
 ```
+Answer prompted questions:
+- Is this a python library module? Y/n
+- Does this project have tests? Y/n
+- Coverage threshold (in %)
+
+Then commit the generated .github/workflows/ci.yml file to enable the CI flow.

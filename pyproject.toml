@@ -20,13 +20,16 @@ dev = [
     "ruff>=0.14.14", 
     "mypy>=1.19.1",
 ]
+lint = ["ruff"]
+typecheck = ["mypy"]
+test = ["pytest", "pytest-cov"]
 
 [build-system]
 requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project.scripts]
-generate-q-ci = "q_ci_generator.cli:init"
+q-ci-generator= "q_python_ci_generator.cli:init"
 
 [tool.setuptools.packages.find]
 where = ["src"]

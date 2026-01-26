@@ -1,9 +1,9 @@
 name: CI
 
-description: Minimal CI for q-python-ci-generator using uv
+description: Continuous Integration Workflow for q-python-ci-generator module
 
 permissions:
-  contents: read
+  contents: write
 
 on:
   pull_request:
@@ -14,29 +14,10 @@ on:
 
 jobs:
   ci:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
+    uses: qubone/q-python-ci-actions/.github/workflows/python-ci.yml@main
+    secrets:
+      github-token: ${{ secrets.GITHUB_TOKEN }}
+    with:
+      python-version: 3.12
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: 3.12
-
-      - name: Install uv
-        run: |
-          curl -LsSf https://astral.sh/uv/install.sh | sh
-          echo "$HOME/.local/bin" >> $GITHUB_PATH
-
-      - name: Sync dev dependencies
-        run: uv sync --extra "dev"
-
-      - name: Run Lint
-        run: uv run ruff check src tests
-
-      - name: Run Type Check
-        run: uv run mypy src tests
-
-      - name: Run Tests
-        run: uv run pytest tests
+      coverage-threshold: 20
