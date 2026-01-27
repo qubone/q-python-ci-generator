@@ -31,11 +31,14 @@ build-backend = "setuptools.build_meta"
 [project.scripts]
 q-ci-generator= "q_python_ci_generator.cli:init"
 
+[tool.setuptools]
+include-package-data = true
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-"q_ci_generator.templates" = ["*.j2"]
+q_python_ci_generator = ["templates/*.j2"]
 
 [tool.ruff]
 line-length = 119
