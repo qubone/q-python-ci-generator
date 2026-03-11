@@ -4,7 +4,7 @@ A tool to standardize GitHub Actions across our Python modules using uv.
 
 ## Installation
 ```bash
-uv add git+https://github.com/qubone/q-python-ci-generator.git@main
+uv add git+https://github.com/qubone/q-python-ci-generator.git@main --group ci
 
 ```
 
